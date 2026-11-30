@@ -1353,7 +1353,7 @@ function Dashboard() {
                             >
                                 <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
 
-                                    {/* Left Section */}
+                                    
                                     <div className="flex items-center gap-2 min-w-0">
                                         <img
                                             src={ch.logo}

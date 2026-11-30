@@ -6,8 +6,8 @@ import mockResult from "../mock/per_lens_insights.json";
 const STEP0_STATS = {
   totalPosts: "19,671",
   platforms: 5,
-  languages: 14,
-  timePeriod: "Jan 2026 – Mar 2026",
+  languages: 3,
+  timePeriod: "1 Sep – 29 Nov 2026 (13 weeks)",
 };
 
 const PLATFORM_DATA = [
@@ -175,7 +175,7 @@ function Step0Panel() {
             </tbody>
           </table>
         </div>
-        <div style={{ padding: "20px 24px" }}>
+        {/* <div style={{ padding: "20px 24px" }}>
           <SectionLabel text="Platform distribution" />
           <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 18px", marginBottom: 14 }}>
             {PLATFORM_DATA.map(p => (
@@ -186,7 +186,7 @@ function Step0Panel() {
             ))}
           </div>
           <PlatformChart />
-        </div>
+        </div> */}
       </div>
     </FadeIn>
   );

@@ -16,9 +16,9 @@ const COUNT_BADGE_STYLES = [
 // ── Severity · momentum tag colours ─────────────────────────────────────────
 const SEVERITY_COLORS = {
   high: "#c1121f",      // red    → HIGH · ...
-  medium: "#e67031",    // orange → MEDIUM · ... / STRUCTURAL
-  low: "#e1c05c",       // amber  → LOW–MED · WATCH
-  strength: "#6cbb71",  // green  → STRENGTH
+  medium: "#c4551a",    // orange → MEDIUM · ... / STRUCTURAL
+  low: "#a67c00",       // amber  → LOW–MED · WATCH
+  strength: "#1b5e20",  // green  → STRENGTH
 };
 const SEVERITY_TAGS = {
   "Power Reliability & Outages": { label: "HIGH · SUSTAINED", level: "high" },
@@ -195,7 +195,7 @@ const SentimentBar = ({ sentiment }) => {
   if (!sentiment) return null;
   const { positive, neutral, negative } = sentiment;
   return (
-    <div style={{ width: 220, minWidth: 220 }}>
+    <div style={{ width: "100%" }}>
       {/* Segmented horizontal bar */}
       <div
         style={{
@@ -343,7 +343,7 @@ function LensCard({ item, index }) {
         background: `linear-gradient(180deg, ${accent}, ${accent}99)`,
         borderRadius: "3px 0 0 3px",
       }} />
-      {/* ── Lens Name + Severity tag ──────────────────────────────────── */}
+      {/* ── Lens Name + Severity tag + Sentiment chart ────────────────── */}
       <div
         style={{
           minWidth: 240,
@@ -365,6 +365,7 @@ function LensCard({ item, index }) {
           lineHeight: 1.4,
           borderBottom: `1.5px dashed ${accent}`,
           paddingBottom: 1,
+          alignSelf: "flex-start",
         }}>
           {item.lens}
         </span>
@@ -388,6 +389,22 @@ function LensCard({ item, index }) {
             {severityTag.label}
           </span>
         )}
+        {/* Sentiment title + chart (below severity tag) */}
+        <div style={{ width: "100%" }}>
+          <div
+            style={{
+              fontSize: 10,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#6b7280",
+              marginBottom: 6,
+            }}
+          >
+            Sentiment
+          </div>
+          <SentimentBar sentiment={item.sentiment} />
+        </div>
         {/* <div className="mt-5">
 <button
            onClick={downloadExcel}
@@ -467,11 +484,6 @@ function LensCard({ item, index }) {
         }}>
           {item.count}
         </span>
-      </div>
-      <Divider />
-
-      <div style={{ minWidth: 220, maxWidth: 220 }}>
-        <SentimentBar sentiment={item.sentiment} />
       </div>
       <Divider />
       {/* ── Top Themes — green ▲ for positive, red ▼ for negative ────── */}
@@ -581,7 +593,19 @@ function LensCard({ item, index }) {
 
 function ReportView({ result }) {
   const [activeTab, setActiveTab] = useState("dashboard");
-  const totalCount = result?.reduce((sum, r) => sum + r.count, 0) ?? 0;
+  // const totalCount = result?.reduce((sum, r) => sum + r.count, 0) ?? 0;
+  const totalCount ="2,231"
+  
+  const orderedResult = (() => {
+    if (!result) return result;
+    const arr = [...result];
+    const idx = arr.findIndex((r) => r.lens?.trim() === "Rooftop Solar");
+    if (idx > -1 && idx !== 1) {
+      const [rooftop] = arr.splice(idx, 1);
+      arr.splice(1, 0, rooftop);
+    }
+    return arr;
+  })();
   const competitorData = [
     {
       lens: "Power Reliability & Outages",
@@ -853,8 +877,6 @@ function ReportView({ result }) {
               { label: "Lens", width: 300 },
               { label: "", width: 20 },
               { label: "Count", width: 112 },
-              { label: "Sentiment", width: 150 },
-              { label: "", width: 100 },
               {
                 label: (
                   <>
@@ -897,12 +919,12 @@ function ReportView({ result }) {
             ))}
           </div>
 
-          {result?.map((item, i) => (
+          {orderedResult?.map((item, i) => (
             <LensCard
-              key={i}
+              key={item.lens ?? i}
               item={{
                 ...item,
-                sentiment: SENTIMENT_DATA[item.lens] || {
+                sentiment: SENTIMENT_DATA[item.lens?.trim()] || {
                   positive: 0,
                   neutral: 0,
                   negative: 0,

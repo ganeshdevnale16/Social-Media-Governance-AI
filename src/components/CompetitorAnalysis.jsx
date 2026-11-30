@@ -13,7 +13,6 @@ const SERIES = [
 
 ];
 
-// Brand values are taken from the mockup labels; peer values are read off the chart.
 
 const DEFAULT_LENSES = [
 
@@ -178,7 +177,7 @@ export default function CompetitorAnalysis({
     <section className="font-sans text-slate-800">
 
       <div className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 p-5 sm:p-8">
-        <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">{title}</h2>
+        <h2 className="text-[22px] font-semibold text-slate-900">{title}</h2>
         <p className="mt-1 text-xs sm:text-sm text-slate-500">{subtitle}</p>
 
         {/* Legend (click to toggle a series) */}

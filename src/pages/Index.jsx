@@ -8,9 +8,9 @@ export default function Index() {
   const apps = [
     {
       id: 1,
-      name: "Perception Lens - Early Signals",
+      name: "Signalyst – Early Signals",
       description: "AI-powered brand perception monitoring that detects emerging risks, identifies early warning signals, and enables proactive crisis management.",
-      category: "Brand Perception AI - Early Signals",
+      category: "Signalyst – Early Signals",
       key: "/brand-perception",
       icon: "ti-eye",
       color: "blue",
