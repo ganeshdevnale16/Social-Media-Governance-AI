@@ -5,7 +5,7 @@ const steps = [
   { label: "Data Cleaning Agent",  icon: Bot        },
   { label: "Classification Agent", icon: Bot        },
   { label: "Data Analysing Agent",       icon: Bot        },
-  { label: "Generating Report",      icon: FileText   },
+  { label: "Recommendation Agent",      icon: FileText   },
 ];
 
 function ProgressNav({ step, bridgeLabels = [] }) {

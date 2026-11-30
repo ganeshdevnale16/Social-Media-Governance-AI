@@ -111,10 +111,25 @@ import LiveMonitor from "./mpm/pages/LiveMonitor.jsx";
 import Investigation, { IncidentList } from "./mpm/pages/Investigation.jsx";
 import ReportView, { ReportList, AlertsLog, MpmSettings } from "./mpm/pages/Reports.jsx";
 
+
 function BrandPerceptionLayout() {
   return (
     <div className="min-h-screen bg-[#f5f5f5]">
-      <Navbar name="Brand Perception AI - Early Signals" />
+
+      <Navbar
+        name="Signalyst – Early Signals"
+        subname="Client: Leading Indian power utility (masked)"
+        className={{
+          wrapper: "bg-white border-b border-[#D1D5DB] h-18 flex items-center justify-between px-4",
+          left: "flex items-center",
+          logo: "w-30 h-30 cursor-pointer object-contain",
+          divider: "h-5 w-px bg-gray-400 ml-1 mr-4",
+          content: "flex items-center justify-between gap-3",
+          title: "text-lg font-semibold text-Black",
+          subtitle: "rounded-full border border-gray-300 px-3 py-1 text-xs font-medium text-gray-600 whitespace-nowrap"
+        }}
+      />
+
       <ReportPage />
     </div>
   )
@@ -123,7 +138,18 @@ function BrandPerceptionLayout() {
 function BrandInfringementLayout() {
   return (
     <div className="flex h-screen flex-col bg-neutral-100 text-neutral-900">
-      <Navbar name="Digital Impersonation" />
+
+      <Navbar
+        name="Digital Impersonation"
+        className={{
+          wrapper: "bg-white border-b border-[#D1D5DB] h-18 flex items-center justify-between px-4",
+          left: "flex items-center",
+          logo: "w-30 h-30 cursor-pointer object-contain",
+          divider: "h-5 w-px bg-gray-400 ml-1 mr-4",
+          content: "flex items-center",
+          title: "text-lg font-semibold text-Black"
+        }}
+      />
 
       <div className="flex min-h-0 flex-1">
         <Sidebar />
@@ -135,6 +161,23 @@ function BrandInfringementLayout() {
     </div>
   )
 }
+
+
+// function BrandInfringementLayout() {
+//   return (
+//     <div className="flex h-screen flex-col bg-neutral-100 text-neutral-900">
+//       <Navbar name="Digital Impersonation" />
+
+//       <div className="flex min-h-0 flex-1">
+//         <Sidebar />
+
+//         <div className="min-w-0 flex-1 overflow-auto">
+//           <Outlet />
+//         </div>
+//       </div>
+//     </div>
+//   )
+// }
 
 function App() {
   return (

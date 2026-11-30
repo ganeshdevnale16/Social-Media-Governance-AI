@@ -11,68 +11,72 @@ const COUNT_BADGE_STYLES = [
 ];
 
 const THEME_PCTS = {
-    "Suspicious Claims & Information": [30, 20, 15, 20, 15],
-    "Response Accountability": [32, 28, 22, 18],
-    "Customer Escalation Signals": [34, 26, 22, 18],
-    "Resolution Orientation": [30, 26, 24, 20],
-    "Brand Promise Consistency": [35, 27, 22, 16],
-    "Fraud & Impersonation Signals": [34, 28, 22, 16],
-    "Tone & Professionalism": [32, 28, 22, 18],
-    "Transparency & Disclosure": [36, 26, 22, 16],
-    "Community Sentiment Shift": [38, 28, 20, 14],
-    "Moderation Governance": [34, 28, 22, 16],
-    "Misinformation & Clarification": [40, 28, 20, 12],
+    "Power Reliability & Outages": [30, 20, 15, 20, 15],
+    "Billing & Payments": [32, 28, 22, 18],
+    "Customer Service & Requests": [34, 26, 22, 18],
+    "Smart Meters": [30, 26, 24, 20],
+    "Outage Communication": [35, 27, 22, 16],
+    "Tariffs & Charges": [34, 28, 22, 16],
+    "Rooftop Solar": [32, 28, 22, 18],
+    "Employee Voice": [36, 26, 22, 16],
+    "Digital Experience (App & Web)": [38, 28, 20, 14],
+    "Sustainability & Brand Trust": [34, 28, 22, 16],
+    "Safety & Scam Alert": [46, 26, 16, 12],
+    "EV Charging": [40, 28, 20, 12],
 };
 
 const LENS_DEFINITIONS = {
-    "Suspicious Claims & Information":
+    "Power Reliability & Outages":
         "Measures the presence of potentially misleading, exaggerated, or unverified information about the brand circulating on social media.",
-    "Response Accountability":
+    "Billing & Payments":
         "Measures whether the brand acknowledges customer queries, complaints, or issues in comments and how consistently it provides responses.",
-    "Resolution Orientation":
+    "Smart Meters":
         "Evaluates whether brand replies attempt to resolve the issue rather than giving generic responses.",
-    "Transparency & Disclosure":
+    "Employee Voice":
         "Assesses whether the brand provides clear, honest information in posts and replies, including disclaimers and clarifications.",
-    "Tone & Professionalism":
+    "Rooftop Solar":
         "Evaluates whether brand communication maintains a respectful, professional, and brand-aligned tone even in negative conversations.",
-    "Misinformation & Clarification":
+    "Safety & Scam Alert":
         "Identifies instances where incorrect claims or rumors appear in comments and whether the brand actively corrects them.",
-    "Fraud & Impersonation Signals":
+    "Tariffs & Charges":
         "Detects comments referencing fake websites, fake job offers, fraudulent numbers, or impersonation accounts affecting the brand.",
-    "Moderation Governance":
+    "Sustainability & Brand Trust":
         "Evaluates how the brand handles abusive, spam, or harmful comments.",
-    "Customer Escalation Signals":
+    "Customer Service & Requests":
         "Identifies comments indicating unresolved issues, repeated complaints, or customers asking for higher-level intervention.",
-    "Community Sentiment Shift":
+    "Digital Experience (App & Web)":
         "Observes when comment threads show collective dissatisfaction or trust loss, indicating potential reputational risk.",
-    "Brand Promise Consistency":
+    "Outage Communication":
         "Assesses whether customer comments indicate a gap between brand claims in posts and the actual experience shared by users.",
+    "EV Charging":
+        ""
 };
 
 const LENS_TO_FILE = {
-    "Suspicious Claims & Information": "Suspicious-Claims-Information.xlsx",
-    "Response Accountability": "Response-Accountability.xlsx",
-    "Customer Escalation Signals": "Customer-Escalation-Signals.xlsx",
-    "Resolution Orientation": "Resolution-Orientation.xlsx",
-    "Brand Promise Consistency": "Brand-Promise-Consistency.xlsx",
-    "Fraud & Impersonation Signals": "Fraud-Impersonation-Signals.xlsx",
-    "Tone & Professionalism": "Tone-Professionalism.xlsx",
-    "Transparency & Disclosure": "Transparency-Disclosure.xlsx",
-    "Community Sentiment Shift": "Community-Sentiment-Shift.xlsx",
-    "Moderation Governance": "Moderation-Governance.xlsx",
-    "Misinformation & Clarification": "Misinformation-Clarification.xlsx",
+    "Power Reliability & Outages": "Suspicious-Claims-Information.xlsx",
+    "Billing & Payments": "Response-Accountability.xlsx",
+    "Customer Service & Requests": "Customer-Escalation-Signals.xlsx",
+    "Smart Meters": "Resolution-Orientation.xlsx",
+    "Outage Communication": "Brand-Promise-Consistency.xlsx",
+    "Tariffs & Charges": "Fraud-Impersonation-Signals.xlsx",
+    "Rooftop Solar": "Tone-Professionalism.xlsx",
+    "Employee Voice": "Transparency-Disclosure.xlsx",
+    "Digital Experience (App & Web)": "Community-Sentiment-Shift.xlsx",
+    "Sustainability & Brand Trust": "Moderation-Governance.xlsx",
+    "Safety & Scam Alert": "Misinformation-Clarification.xlsx",
+    "EV Charging":""
 };
 
 const DEFAULT_DATA = [
     {
-        lens: "Suspicious Claims & Information",
+        lens: "Power Reliability & Outages",
         count: 243,
         percentage: 11,
-        top_themes: [
-            "Unverified product claims",
-            "Misleading pricing info",
-            "Fake testimonials",
-            "Exaggerated benefits",
+       "top_themes":[
+            "Frequent power cuts in hot, humid weeks",
+            "Voltage fluctuation & appliance damage",
+            "Long restoration after storms/rain",
+            "Repeated night-time tripping"
         ],
         key_insights: [
             "High volume of unverified claims circulating in comment threads",
@@ -81,7 +85,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Response Accountability",
+        lens: "Billing & Payments",
         count: 198,
         percentage: 9,
         top_themes: [
@@ -97,7 +101,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Customer Escalation Signals",
+        lens: "Customer Service & Requests",
         count: 187,
         percentage: 8,
         top_themes: [
@@ -113,7 +117,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Resolution Orientation",
+        lens: "Smart Meters",
         count: 176,
         percentage: 8,
         top_themes: [
@@ -129,7 +133,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Brand Promise Consistency",
+        lens: "Outage Communication",
         count: 165,
         percentage: 7,
         top_themes: [
@@ -145,7 +149,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Fraud & Impersonation Signals",
+        lens: "Tariffs & Charges",
         count: 212,
         percentage: 10,
         top_themes: [
@@ -161,7 +165,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Tone & Professionalism",
+        lens: "Rooftop Solar",
         count: 154,
         percentage: 7,
         top_themes: [
@@ -177,7 +181,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Transparency & Disclosure",
+        lens: "Employee Voice",
         count: 143,
         percentage: 6,
         top_themes: [
@@ -193,7 +197,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Community Sentiment Shift",
+        lens: "Digital Experience (App & Web)",
         count: 178,
         percentage: 8,
         top_themes: [
@@ -209,7 +213,7 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Moderation Governance",
+        lens: "Sustainability & Brand Trust",
         count: 132,
         percentage: 6,
         top_themes: [
@@ -225,7 +229,23 @@ const DEFAULT_DATA = [
         ],
     },
     {
-        lens: "Misinformation & Clarification",
+        lens: "Safety & Scam Alert",
+        count: 443,
+        percentage: 20,
+        top_themes: [
+            "Incorrect product info spread",
+            "Rumours about brand actions",
+            "Outdated info circulating",
+            "No official counter-narrative",
+        ],
+        key_insights: [
+            "Highest-volume lens — misinformation driving 20% of all flagged mentions",
+            "Brand has issued zero public corrections in the last 14 days",
+            "Viral rumour thread accumulated 4,200+ engagements without response",
+        ],
+    },
+    {
+        lens: "EV Charging",
         count: 443,
         percentage: 20,
         top_themes: [
@@ -242,6 +262,75 @@ const DEFAULT_DATA = [
     },
 ];
 
+const SentimentBar = ({ sentiment }) => {
+    if (!sentiment) return null;
+
+    const { positive, neutral, negative } = sentiment;
+
+    return (
+        <div style={{ width: 220, minWidth: 220 }}>
+            {/* Segmented horizontal bar */}
+            <div
+                style={{
+                    display: "flex",
+                    width: "100%",
+                    height: 12,
+                    borderRadius: 10,
+                    overflow: "hidden",
+                    background: "#f3f4f6",
+                    gap: 2,
+                }}
+            >
+                <div
+                    style={{
+                        width: `${positive}%`,
+                        background: "#86BC25",
+                    }}
+                />
+
+                <div
+                    style={{
+                        width: `${neutral}%`,
+                        background: "#9CA3AF",
+                    }}
+                />
+
+                <div
+                    style={{
+                        width: `${negative}%`,
+                        background: "#EF4444",
+                    }}
+                />
+            </div>
+
+            {/* Sentiment labels */}
+            <div
+                style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    marginTop: 7,
+                    fontSize: 10,
+                    fontWeight: 600,
+                    whiteSpace: "nowrap",
+                }}
+            >
+                <span style={{ color: "#65A30D" }}>
+                    {positive}% pos.
+                </span>
+
+                <span style={{ color: "#6B7280" }}>
+                    {neutral}% neu.
+                </span>
+
+                <span style={{ color: "#EF4444" }}>
+                    {negative}% neg.
+                </span>
+            </div>
+        </div>
+    );
+};
+
+
 // ── Overview Cards Data (icon + count + label) ────────────────────────────────
 const DEFAULT_OVERVIEW_CARDS = [
     { label: "Total number of mentions", count: 19671, icon: "mentions" },
@@ -252,11 +341,11 @@ const DEFAULT_OVERVIEW_CARDS = [
 
 // ── Source Breakdown Cards Data (progress bar style) ──────────────────────────
 const DEFAULT_SUMMARY_CARDS = [
-    { label: "Amazon", count: 1048, percentage: 47, color: "#3b82f6" },
-    { label: "Flipkart", count: 848, percentage: 38, color: "#8b5cf6" },
-    { label: "Facebook", count: 201, percentage: 9, color: "#10b981" },
-    { label: "Instagram", count: 89, percentage: 4, color: "#f59e0b" },
-    { label: "Others", count: 45, percentage: 2, color: "#ef4444" },
+    { label: "X (Twitter)", count: 892, percentage: 40, color: "#3b82f6" },
+    { label: "Facebook & Instagram", count: 401, percentage: 18, color: "#8b5cf6" },
+    { label: "Contact Centre", count: 446, percentage: 20, color: "#10b981" },
+    { label: "Reviews & App Store", count: 312, percentage: 14, color: "#f59e0b" },
+    { label: "Employee Reviews", count: 180, percentage: 8, color: "#19baeb" },
 ];
 
 // ── Icons (all black) ─────────────────────────────────────────────────────────
@@ -700,6 +789,12 @@ function LensCard({ item, index }) {
 
             <Divider />
 
+            <div style={{ minWidth: 220, maxWidth: 220 }}>
+                <SentimentBar sentiment={item.sentiment} />
+            </div>
+
+            <Divider />
+
             {/* Top Themes */}
             <div
                 style={{
@@ -853,7 +948,7 @@ export default function GovernanceDashboard({
                         <div className="w-[6px] h-[20px] bg-[#86BC25] rounded-full"></div>
                         <h2 className="text-[22px] font-semibold text-[#111111] leading-none">Social Media</h2>
                     </div>
-                    <span style={{ fontSize: 12, color: "#818385", background: "#f3f4f6", fontWeight: 600, padding: "2px 9px",  border: "0.5px solid #e5e7eb" }}>
+                    <span style={{ fontSize: 12, color: "#818385", background: "#f3f4f6", fontWeight: 600, padding: "2px 9px", border: "0.5px solid #e5e7eb" }}>
                         {summaryCards.length} sources
                     </span>
                 </div>
@@ -910,6 +1005,7 @@ export default function GovernanceDashboard({
                     { label: "Lens", width: 240 },
                     { label: "", width: 36 },
                     { label: "Count", width: 112 },
+                    { label: "Sentiment", width: 150 },
                     { label: "Top Themes", width: 252 },
                     { label: "Key Insights", flex: true },
                     { label: "Share", width: 112 },

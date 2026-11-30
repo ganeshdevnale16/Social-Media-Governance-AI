@@ -99,10 +99,6 @@
 
 
 
-
-
-
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -128,9 +124,15 @@ function Navbar({ name, subname }) {
 
                 <div className="h-5 w-px bg-gray-400 ml-1 mr-4"></div>
 
-                <div className="leading-tight">
-                    <h1 className="text-lg font-semibold text-Black">{name}</h1>
-                    
+                <div className="flex items-center justify-between gap-3">
+                    <h1 className="text-lg font-semibold text-Black">
+                        {name}
+                    </h1>
+
+                    <span className="rounded-full border border-gray-300 px-3 py-1 text-xs font-medium text-gray-600 whitespace-nowrap">
+                       {subname}
+                        {/* Client: Leading Indian power utility (masked) */}
+                    </span>
                 </div>
             </div>
 

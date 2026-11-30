@@ -19,17 +19,18 @@ const PLATFORM_DATA = [
 ];
 
 const CLASSIFICATION_DATA = [
-  { category: "Suspicious Claims & Information",  pct: 2 },
-  { category: "Response Accountability",  pct: 25 },
-  { category: "Customer Escalation Signals",          pct: 22 },
-  { category: "Resolution Orientation",    pct: 18 },
-  { category: "Brand Promise Consistency",      pct: 16 },
-  { category: "Fraud & Impersonation Signals",         pct: 6 },
-  { category: "Tone & Professionalism",       pct: 4 },
-  { category: "Transparency & Disclosure",       pct: 3 },
-  { category: "Community Sentiment Shift",     pct: 3 },
-  { category: "Moderation Governance",        pct: 2 },
-  { category: "Misinformation & Clarification",           pct: 1 },
+  { category: "Power Reliability & Outages",  pct: 17 },
+  { category: "Billing & Payments",  pct: 15 },
+  { category: "Customer Service & Requests", pct: 13 },
+  { category: "Smart Meters",    pct: 10 },
+  { category: "Outage Communication",      pct: 8 },
+  { category: "Employee Voice",      pct: 8 },
+  { category: "Tariffs & Charges",         pct: 6 },
+  { category: "Rooftop Solar",       pct: 6 },
+  { category: "Digital Experience (App & Web)",       pct: 5 },
+  { category: "Sustainability & Brand Trust",     pct: 4 },
+  { category: "Safety & Scam Alerts",        pct: 4 },
+  { category: "EV Charging",           pct: 4 },
 ];
 
 const SENTIMENT_DATA = { positive: 33, neutral: 46, negative: 21 };
@@ -307,12 +308,12 @@ function UploadData({ setStep, step, setResult }) {
     const agents = [
       {
         step: 0,
-        message: "Social Data Ingestion Agent",
+        message: "Signal Ingestion Agent",
         time: 15000,
         details: [
-          "Aggregating social conversations from uploaded dataset",
-          "Interpreting data structure, format, and metadata",
-          "Detecting encoding and content language variations",
+          "Aggregating social, customer and employee signals from uploaded dataset",
+          "Interpreting data structure, format and metadata",
+          "Detecting language variations (English, Hindi, Hinglish)",
           "Validating data schema and columns",
         ],
         onHalfway: () => { setShowDetails(false); setShowStep0Panel(true); },
@@ -337,7 +338,7 @@ function UploadData({ setStep, step, setResult }) {
         details: [
           "Interpreting customer sentiment across conversations",
           "Structuring discussions into strategic brand categories",
-          "Mapping conversations to key governance lenses",
+          "Mapping conversations to brand perception lenses",
           "Applying advanced AI models for semantic classification",
           "Evaluating classification confidence and relevance scores",
         ],
@@ -348,7 +349,8 @@ function UploadData({ setStep, step, setResult }) {
         message: "Brand Intelligence & Insight Agent",
         time: 13000,
         details: [
-          "Measuring sentiment distribution across governance lenses",
+          "Measuring sentiment distribution across brand perception lenses",
+          "Separating positive narratives to amplify from issues to fix",
           "Identifying dominant themes and emerging narratives",
           "Detecting potential reputation risks and customer pain points",
           "Generating strategic CX and brand perception insights",
