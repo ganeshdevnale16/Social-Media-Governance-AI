@@ -231,7 +231,7 @@ function WatchSection() {
                             <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gray-500" />
                             <span>
                                 <strong className="font-semibold text-gray-900">
-                                    {w.when} · {w.topic}
+                                    {w.when} | {w.topic}
                                 </strong>{" "}
                                 {w.text}
                             </span>

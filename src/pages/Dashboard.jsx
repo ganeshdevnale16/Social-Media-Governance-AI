@@ -720,7 +720,7 @@ function ReportView({ result }) {
           border: "0.5px solid #e5e7eb",
           whiteSpace: "nowrap"
         }}>
-          {result?.length} lenses · {totalCount.toLocaleString()} actionable mentions · 1 Sep - 29 Nov 2026
+          {result?.length} lenses | {totalCount.toLocaleString()} actionable mentions | 1 Sep - 29 Nov 2026
         </span>
       </div>
       <div style={{
